@@ -4,7 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.benchmark.traceprocessor.Row
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -33,12 +35,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
-@Composable
-fun MainScreen(modifier: Modifier = Modifier) {
-
-}
-
 @Composable
 fun TextCell(text: String, modifier: Modifier = Modifier) {
     val cellModifier = Modifier
@@ -53,6 +49,14 @@ fun TextCell(text: String, modifier: Modifier = Modifier) {
         fontWeight = FontWeight.Bold,
         textAlign = TextAlign.Center
     )
+}
+@Composable
+fun MainScreen(modifier: Modifier = Modifier) {
+    Row(modifier) {
+        TextCell(text = "1")
+        TextCell("2")
+        TextCell("3")
+    }
 }
 
 @Preview(showBackground = true)
